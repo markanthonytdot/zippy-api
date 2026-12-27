@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Web Testers · Zippi Admin</title>
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+  <link rel="stylesheet" href="/admin/assets/partner-access.css">
+  <script src="/admin/assets/web-testers.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/admin/overview" aria-label="Zippi Admin overview">
+        <img class="brand-logo" src="/admin/assets/zippi-logo-nano.png" alt="Zippi">
+        <span class="brand-copy"><strong>Zippi</strong><small>Business Admin</small></span>
+      </a>
+      <nav aria-label="Admin sections">
+        <p class="nav-label">Business</p>
+        <a href="/admin/overview"><span class="nav-icon">01</span><span>Overview</span></a>
+        <a href="/admin/partner-access"><span class="nav-icon">P</span><span>Partner Access</span></a>
+        <a href="/admin/web-testers" class="active" aria-current="page"><span class="nav-icon">W</span><span>Web Testers</span></a>
+        <p class="nav-label">Travel</p>
+        <a href="/admin/flights"><span class="nav-icon">02</span><span>Flight pricing</span></a>
+        <a href="/admin/currencies"><span class="nav-icon">03</span><span>Currency settings</span></a>
+      </nav>
+      <form method="post" action="/admin/logout"><button class="sign-out" type="submit">Sign out</button></form>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div><h1>Web Testers</h1><p class="page-subtitle">Manage access to <a href="https://test.heyzippi.com/">test.heyzippi.com</a>.</p></div>
+      </header>
+      <p id="web-tester-message" class="notice-banner" role="status" hidden></p>
+      <section class="panel" aria-labelledby="web-tester-grant-title">
+        <div class="panel-heading"><h2 id="web-tester-grant-title">Grant web access</h2></div>
+        <form id="web-tester-form" class="sample-inputs">
+          <label>Name<div class="input-unit"><input name="name" required maxlength="120" autocomplete="off"></div></label>
+          <label>Email<div class="input-unit"><input name="email" type="email" required maxlength="254" autocomplete="off"></div></label>
+          <button id="web-tester-grant" class="primary-button" type="submit" disabled>Grant access</button>
+        </form>
+        <p class="form-note">Testers sign in with a PIN sent to their email. Access stays active until you revoke it.</p>
+      </section>
+      <section class="panel" aria-labelledby="web-tester-list-title">
+        <div class="panel-heading"><h2 id="web-tester-list-title">Tester access</h2><button type="button" id="web-tester-refresh" class="text-button">Refresh</button></div>
+        <div class="partner-table-scroll">
+          <table class="partner-table">
+            <thead><tr><th scope="col">Name and email</th><th scope="col">Status</th><th scope="col">Last login</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="web-tester-list"><tr><td colspan="4">Loading web testers…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="web-tester-revoke-dialog" class="partner-dialog" aria-labelledby="web-tester-revoke-title" aria-describedby="web-tester-revoke-copy">
+    <form id="web-tester-revoke-form">
+      <div class="panel-heading"><h2 id="web-tester-revoke-title">Revoke web access?</h2><button type="button" class="text-button" id="web-tester-revoke-cancel" autofocus>Cancel</button></div>
+      <p id="web-tester-revoke-copy"></p>
+      <button class="primary-button partner-destructive" type="submit">Revoke access</button>
+    </form>
+  </dialog>
+</body>
+</html>
